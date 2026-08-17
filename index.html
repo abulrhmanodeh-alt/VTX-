@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VTX DELTA - منصة السكربتات</title>
+    <title>VTX DELTA - منصة الهاكات</title>
     <!-- Firebase SDK -->
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
@@ -235,18 +235,18 @@
     <header>
         <div class="logo">VTX DELTA</div>
         <nav>
-            <button id="nav-public" class="active" onclick="showSection('public-section')">السكربتات</button>
+            <button id="nav-public" class="active" onclick="showSection('public-section')">الهاكات</button>
             <button id="nav-admin" onclick="showSection('admin-section')">الإدارة</button>
         </nav>
     </header>
 
     <div class="container">
         
-        <!-- قسم السكربتات -->
+        <!-- قسم الهاكات -->
         <section id="public-section" class="section active">
-            <h2>قائمة السكربتات</h2>
+            <h2>قائمة الهاكات</h2>
             <div id="public-grid" class="scripts-grid">
-                <p style="color: var(--text-muted);">جاري تحميل السكربتات...</p>
+                <p style="color: var(--text-muted);">جاري تحميل الهاكات...</p>
             </div>
         </section>
 
@@ -262,16 +262,16 @@
             </div>
 
             <div id="admin-dashboard" style="display: none;">
-                <h2>لوحة الإدارة - إضافة / تعديل رابط سكربت</h2>
+                <h2>لوحة الإدارة - إضافة / تعديل رابط هاك</h2>
                 
                 <div class="form-box" style="max-width: 100%;">
                     <input type="hidden" id="edit-doc-id" value="">
                     <div class="form-group">
-                        <label>اسم السكربت</label>
-                        <input type="text" id="script-name" placeholder="أدخل اسم السكربت">
+                        <label>اسم الهاك</label>
+                        <input type="text" id="script-name" placeholder="أدخل اسم الهاك">
                     </div>
                     <div class="form-group">
-                        <label>رابط صورة السكربت (URL)</label>
+                        <label>رابط صورة الهاك (URL)</label>
                         <input type="text" id="script-image" placeholder="https://example.com/image.png">
                     </div>
                     <div class="form-group">
@@ -281,7 +281,7 @@
                     <button id="btn-save" class="btn-submit" onclick="saveScript()">إدراج</button>
                 </div>
 
-                <h2 style="margin-top: 2rem;">إدارة السكربتات الحالية</h2>
+                <h2 style="margin-top: 2rem;">إدارة الهاكات الحالية</h2>
                 <table class="admin-table">
                     <thead>
                         <tr>
@@ -354,7 +354,7 @@
             grid.innerHTML = '';
 
             if (localScriptsCache.length === 0) {
-                grid.innerHTML = '<p style="color: var(--text-muted);">لا توجد سكربتات حالياً.</p>';
+                grid.innerHTML = '<p style="color: var(--text-muted);">لا توجد هاكات حالياً.</p>';
                 return;
             }
 
@@ -379,7 +379,7 @@
             const docId = document.getElementById('edit-doc-id').value;
 
             if (!name || !url) {
-                alert('يرجى كتابة اسم السكربت والرابط الخاص به!');
+                alert('يرجى كتابة اسم الهاك والرابط الخاص به!');
                 return;
             }
 
@@ -408,7 +408,7 @@
         }
 
         async function deleteScript(id) {
-            if (confirm('هل أنت تأكد من حذف هذا السكربت؟')) {
+            if (confirm('هل أنت تأكد من حذف هذا الهاك؟')) {
                 try {
                     await db.collection("delta_scripts").doc(id).delete();
                 } catch(err) {
@@ -445,4 +445,5 @@
         }
     </script>
 </body>
-</html>
+    </html>
+    
