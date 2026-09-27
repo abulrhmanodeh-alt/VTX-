@@ -1,449 +1,286 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VTX DELTA - منصة الهاكات</title>
-    <!-- Firebase SDK -->
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/9.22.0/firebase-firestore-compat.js"></script>
-    <style>
-        :root {
-            --bg-color: #0d0d11;
-            --card-bg: #16161e;
-            --accent-purple: #8a2be2;
-            --hover-purple: #9d4edf;
-            --text-color: #ffffff;
-            --text-muted: #a0a0b0;
-            --green-btn: #28a745;
-            --green-hover: #218838;
-            --danger-btn: #dc3545;
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>VTX | منصة السكربتات والأكواد الرسمية</title>
+  
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  
+  <!-- Google Fonts: Cairo & Orbitron -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+  
+  <!-- Optional Lucide Icons with Safe Fallback -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    if (typeof tailwind !== 'undefined') {
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              vtxBg: '#09070F',
+              vtxSurface: '#13101E',
+              vtxCard: '#1A152B',
+              vtxBorder: '#382759',
+              vtxBorderGlow: '#8B5CF6',
+              vtxPrimary: '#A855F7',
+              vtxPrimaryLight: '#C084FC',
+              vtxGreen: '#10B981',
+              vtxGreenHover: '#059669',
+            },
+            fontFamily: {
+              cairo: ['Cairo', 'sans-serif'],
+              orbitron: ['Orbitron', 'sans-serif'],
+              mono: ['Courier New', 'monospace']
+            }
+          }
         }
+      };
+    }
+  </script>
 
-        * {
-            box-sizing: border-box;
-            margin: 0;
-            padding: 0;
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-        }
-
-        body {
-            background-color: var(--bg-color);
-            color: var(--text-color);
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-        }
-
-        header {
-            background-color: var(--card-bg);
-            border-bottom: 2px solid var(--accent-purple);
-            padding: 1rem 2rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            box-shadow: 0 4px 15px rgba(138, 43, 226, 0.2);
-        }
-
-        .logo {
-            font-size: 1.8rem;
-            font-weight: bold;
-            color: var(--accent-purple);
-            letter-spacing: 2px;
-            text-shadow: 0 0 10px rgba(138, 43, 226, 0.5);
-        }
-
-        nav button {
-            background: transparent;
-            color: var(--text-color);
-            border: 1px solid var(--accent-purple);
-            padding: 0.5rem 1.2rem;
-            margin-right: 0.5rem;
-            border-radius: 6px;
-            cursor: pointer;
-            font-weight: 600;
-            transition: all 0.3s ease;
-        }
-
-        nav button:hover, nav button.active {
-            background-color: var(--accent-purple);
-            color: white;
-            box-shadow: 0 0 10px var(--accent-purple);
-        }
-
-        .container {
-            padding: 2rem;
-            max-width: 1200px;
-            margin: 0 auto;
-            width: 100%;
-            flex: 1;
-        }
-
-        .section { display: none; }
-        .section.active { display: block; }
-
-        h2 {
-            border-bottom: 2px solid var(--accent-purple);
-            padding-bottom: 0.5rem;
-            margin-bottom: 1.5rem;
-            display: inline-block;
-        }
-
-        .scripts-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-            gap: 1.5rem;
-        }
-
-        .script-card {
-            background-color: var(--card-bg);
-            border: 1px solid rgba(138, 43, 226, 0.3);
-            border-radius: 10px;
-            overflow: hidden;
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.2s, box-shadow 0.2s;
-        }
-
-        .script-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 5px 15px rgba(138, 43, 226, 0.4);
-        }
-
-        .script-card img {
-            width: 100%;
-            height: 160px;
-            object-fit: cover;
-            background-color: #000;
-        }
-
-        .script-card-body {
-            padding: 1rem;
-            display: flex;
-            flex-direction: column;
-            flex: 1;
-            justify-content: space-between;
-        }
-
-        .script-title {
-            font-size: 1.2rem;
-            font-weight: bold;
-            margin-bottom: 1rem;
-            color: #fff;
-        }
-
-        .btn-take {
-            background-color: var(--green-btn);
-            color: #fff;
-            border: none;
-            padding: 0.6rem;
-            border-radius: 5px;
-            font-weight: bold;
-            cursor: pointer;
-            transition: background 0.3s;
-            width: 100%;
-            text-align: center;
-            text-decoration: none;
-            display: block;
-        }
-
-        .btn-take:hover { background-color: var(--green-hover); }
-
-        .form-box {
-            background-color: var(--card-bg);
-            padding: 2rem;
-            border-radius: 10px;
-            border: 1px solid var(--accent-purple);
-            max-width: 600px;
-            margin: 0 auto;
-        }
-
-        .form-group { margin-bottom: 1.2rem; }
-        .form-group label { display: block; margin-bottom: 0.5rem; color: var(--text-muted); }
-        .form-group input {
-            width: 100%;
-            padding: 0.8rem;
-            background-color: #0d0d11;
-            border: 1px solid rgba(138, 43, 226, 0.5);
-            color: #fff;
-            border-radius: 5px;
-            outline: none;
-        }
-
-        .form-group input:focus {
-            border-color: var(--hover-purple);
-            box-shadow: 0 0 5px var(--accent-purple);
-        }
-
-        .btn-submit {
-            background-color: var(--accent-purple);
-            color: white;
-            border: none;
-            padding: 0.8rem 1.5rem;
-            border-radius: 5px;
-            font-weight: bold;
-            cursor: pointer;
-            width: 100%;
-            transition: background 0.3s;
-        }
-
-        .btn-submit:hover { background-color: var(--hover-purple); }
-
-        .admin-table {
-            width: 100%;
-            border-collapse: collapse;
-            margin-top: 2rem;
-            background-color: var(--card-bg);
-            border-radius: 8px;
-            overflow: hidden;
-        }
-
-        .admin-table th, .admin-table td {
-            padding: 0.8rem;
-            text-align: right;
-            border-bottom: 1px solid rgba(138, 43, 226, 0.2);
-        }
-
-        .admin-table th {
-            background-color: rgba(138, 43, 226, 0.2);
-            color: var(--accent-purple);
-        }
-
-        .admin-table img {
-            width: 50px;
-            height: 50px;
-            object-fit: cover;
-            border-radius: 4px;
-        }
-
-        .action-btns button {
-            padding: 0.4rem 0.8rem;
-            margin-left: 0.3rem;
-            border: none;
-            border-radius: 4px;
-            cursor: pointer;
-            color: white;
-            font-weight: bold;
-        }
-
-        .btn-edit { background-color: #ffc107; color: #000 !important; }
-        .btn-delete { background-color: var(--danger-btn); }
-    </style>
+  <style>
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      background-color: #09070F;
+      color: #F8FAFC;
+      font-family: 'Cairo', sans-serif;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+    }
+    .glow-purple {
+      box-shadow: 0 0 25px rgba(168, 85, 247, 0.25);
+    }
+    .glow-green {
+      box-shadow: 0 0 20px rgba(16, 185, 129, 0.35);
+    }
+    .custom-scroll::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    .custom-scroll::-webkit-scrollbar-thumb {
+      background: #382759;
+      border-radius: 4px;
+    }
+    button, input, textarea {
+      font-family: inherit;
+    }
+  </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col bg-vtxBg text-slate-100">
 
-    <header>
-        <div class="logo">VTX DELTA</div>
-        <nav>
-            <button id="nav-public" class="active" onclick="showSection('public-section')">الهاكات</button>
-            <button id="nav-admin" onclick="showSection('admin-section')">الإدارة</button>
-        </nav>
-    </header>
+  <!-- Header / Navbar -->
+  <header class="sticky top-0 z-40 bg-vtxSurface/95 backdrop-blur-md border-b border-vtxBorder">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('scripts')" data-tab="scripts">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-purple-700 to-fuchsia-600 flex items-center justify-center border border-purple-400 font-orbitron font-black text-white text-base shadow-lg shadow-purple-900/40">
+          VTX
+        </div>
+        <div>
+          <h1 class="text-lg font-black tracking-wider text-white font-orbitron leading-tight">VTX HUB</h1>
+          <p class="text-[11px] text-vtxPrimaryLight font-medium -mt-0.5">منصة السكربتات والأكواد</p>
+        </div>
+      </div>
 
-    <div class="container">
-        
-        <!-- قسم الهاكات -->
-        <section id="public-section" class="section active">
-            <h2>قائمة الهاكات</h2>
-            <div id="public-grid" class="scripts-grid">
-                <p style="color: var(--text-muted);">جاري تحميل الهاكات...</p>
-            </div>
-        </section>
+      <!-- Navigation Tabs -->
+      <nav class="flex items-center gap-1.5 sm:gap-2">
+        <button id="nav-scripts" data-tab="scripts" type="button" onclick="switchTab('scripts')" class="px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all bg-vtxPrimary text-white shadow-md shadow-purple-900/40">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+          <span>السكربتات</span>
+        </button>
+        <button id="nav-codes" data-tab="codes" type="button" onclick="switchTab('codes')" class="px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all text-slate-400 hover:text-white hover:bg-vtxCard">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m21 2-2 2m-6 6 2-2m-8 8-2 2"></path><circle cx="7.5" cy="16.5" r="4.5"></circle><polyline points="10 14 22 2"></polyline></svg>
+          <span>الأكواد</span>
+        </button>
+        <button id="nav-admin" data-tab="admin" type="button" onclick="switchTab('admin')" class="px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-bold flex items-center gap-2 transition-all text-slate-400 hover:text-white hover:bg-vtxCard">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+          <span>الإدارة</span>
+        </button>
+      </nav>
 
-        <!-- قسم الإدارة -->
-        <section id="admin-section" class="section">
-            <div id="admin-login-box" class="form-box">
-                <h2>دخول الإدارة</h2>
-                <div class="form-group">
-                    <label>كلمة المرور</label>
-                    <input type="password" id="admin-pass-input" placeholder="أدخل كلمة المرور">
-                </div>
-                <button class="btn-submit" onclick="checkAdminPassword()">دخول</button>
-            </div>
-
-            <div id="admin-dashboard" style="display: none;">
-                <h2>لوحة الإدارة - إضافة / تعديل رابط هاك</h2>
-                
-                <div class="form-box" style="max-width: 100%;">
-                    <input type="hidden" id="edit-doc-id" value="">
-                    <div class="form-group">
-                        <label>اسم الهاك</label>
-                        <input type="text" id="script-name" placeholder="أدخل اسم الهاك">
-                    </div>
-                    <div class="form-group">
-                        <label>رابط صورة الهاك (URL)</label>
-                        <input type="text" id="script-image" placeholder="https://example.com/image.png">
-                    </div>
-                    <div class="form-group">
-                        <label>رابط التحويل عند التوجيه (Target Link)</label>
-                        <input type="text" id="script-url" placeholder="https://pastebin.com/raw/example">
-                    </div>
-                    <button id="btn-save" class="btn-submit" onclick="saveScript()">إدراج</button>
-                </div>
-
-                <h2 style="margin-top: 2rem;">إدارة الهاكات الحالية</h2>
-                <table class="admin-table">
-                    <thead>
-                        <tr>
-                            <th>الصورة</th>
-                            <th>الاسم</th>
-                            <th>الرابط</th>
-                            <th>الإجراءات</th>
-                        </tr>
-                    </thead>
-                    <tbody id="admin-table-body">
-                    </tbody>
-                </table>
-            </div>
-
-        </section>
-
+      <!-- Status indicator -->
+      <div class="hidden sm:flex items-center gap-2 bg-vtxCard px-3 py-1.5 rounded-full border border-vtxBorder text-xs text-vtxGreen font-bold">
+        <span class="w-2 h-2 rounded-full bg-vtxGreen animate-pulse"></span>
+        <span>ONLINE</span>
+      </div>
     </div>
+  </header>
 
-    <script>
-        // === ضع إعدادات Firebase الخاصة بمشروع VTX DELTA هنا ===
-        const firebaseConfig = {
-            apiKey: "ضع_API_KEY_هنا",
-            authDomain: "ضع_PROJECT_ID.firebaseapp.com",
-            projectId: "ضع_PROJECT_ID_هنا",
-            storageBucket: "ضع_PROJECT_ID.appspot.com",
-            messagingSenderId: "ضع_SENDER_ID",
-            appId: "ضع_APP_ID"
-        };
+  <!-- Notification Toast -->
+  <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 transform transition-all duration-300 translate-y-28 opacity-0 pointer-events-none">
+    <div class="bg-vtxCard border border-vtxPrimary text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 text-sm font-bold glow-purple">
+      <svg class="w-5 h-5 text-vtxGreen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+      <span id="toast-text">تم النسخ بنجاح!</span>
+    </div>
+  </div>
 
-        firebase.initializeApp(firebaseConfig);
-        const db = firebase.firestore();
+  <!-- Main Container -->
+  <main class="max-w-6xl mx-auto px-4 py-6 flex-1 w-full">
 
-        const ADMIN_PASS = "vtx131211";
-        let localScriptsCache = [];
+    <!-- TAB 1: السكربتات (Scripts Catalog) -->
+    <section id="tab-scripts" class="space-y-6">
+      <div class="relative rounded-2xl overflow-hidden border border-vtxBorder bg-gradient-to-r from-purple-950/60 via-slate-900 to-black p-6 md:p-8 flex flex-col justify-center shadow-xl">
+        <div class="relative z-10 max-w-xl space-y-2">
+          <div class="inline-flex items-center gap-2 bg-vtxPrimary/20 text-vtxPrimaryLight px-3 py-1 rounded-md text-xs font-bold border border-vtxPrimary/30">
+            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+            <span>VTX EXCLUSIVE RELEASES</span>
+          </div>
+          <h2 class="text-2xl md:text-3xl font-black text-white">أقوى سكربتات VTX التلقائية والحصرية</h2>
+          <p class="text-sm text-slate-300 leading-relaxed">اختر السكربت واضغط على زر <span class="text-vtxGreen font-bold">«أخذ»</span> الأخضر ليتم نسخه إلى الحافظة واستخدامه فوراً!</p>
+        </div>
+        <div class="absolute -left-10 -bottom-10 w-64 h-64 bg-vtxPrimary/10 rounded-full blur-3xl pointer-events-none"></div>
+      </div>
 
-        function showSection(sectionId) {
-            document.querySelectorAll('.section').forEach(sec => sec.classList.remove('active'));
-            document.querySelectorAll('nav button').forEach(btn => btn.classList.remove('active'));
-            
-            document.getElementById(sectionId).classList.add('active');
-            if(sectionId === 'public-section') {
-                document.getElementById('nav-public').classList.add('active');
-            } else {
-                document.getElementById('nav-admin').classList.add('active');
-            }
-        }
+      <!-- Search & Category Filters -->
+      <div class="flex flex-col sm:flex-row gap-3 items-center justify-between">
+        <div class="relative w-full sm:w-80">
+          <svg class="w-4 h-4 text-slate-400 absolute right-3.5 top-3.5 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" id="searchInput" oninput="renderScripts()" placeholder="ابحث باسم السكربت أو اللعبة..." class="w-full bg-vtxSurface border border-vtxBorder focus:border-vtxPrimary rounded-xl pr-10 pl-4 py-2.5 text-sm text-white placeholder-slate-500 outline-none transition-all">
+        </div>
+        <div class="flex gap-2 w-full sm:w-auto overflow-x-auto pb-1 custom-scroll" id="categoryChips">
+          <button type="button" onclick="setCategory('الكل')" class="cat-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-vtxPrimary text-white" data-cat="الكل">الكل</button>
+          <button type="button" onclick="setCategory('Blox Fruits')" class="cat-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-vtxSurface text-slate-400 border border-vtxBorder" data-cat="Blox Fruits">Blox Fruits</button>
+          <button type="button" onclick="setCategory('Brookhaven')" class="cat-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-vtxSurface text-slate-400 border border-vtxBorder" data-cat="Brookhaven">Brookhaven</button>
+          <button type="button" onclick="setCategory('عام')" class="cat-btn px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-vtxSurface text-slate-400 border border-vtxBorder" data-cat="عام">عام</button>
+        </div>
+      </div>
 
-        function checkAdminPassword() {
-            const inputPass = document.getElementById('admin-pass-input').value;
-            if (inputPass === ADMIN_PASS) {
-                document.getElementById('admin-login-box').style.display = 'none';
-                document.getElementById('admin-dashboard').style.display = 'block';
-                renderAdminTable();
-            } else {
-                alert('كلمة المرور غير صحيحة!');
-            }
-        }
+      <!-- Scripts Grid -->
+      <div id="scriptsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+    </section>
 
-        db.collection("delta_scripts").onSnapshot((snapshot) => {
-            localScriptsCache = [];
-            snapshot.forEach((doc) => {
-                localScriptsCache.push({ id: doc.id, ...doc.data() });
-            });
-            renderPublicScripts();
-            renderAdminTable();
-        });
+    <!-- TAB 2: الأكواد (Codes & Redeem System) -->
+    <section id="tab-codes" class="space-y-6 hidden">
+      <div class="max-w-xl mx-auto bg-vtxSurface border border-vtxBorder rounded-2xl p-6 sm:p-8 text-center space-y-5 glow-purple">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-tr from-purple-700 to-indigo-600 mx-auto flex items-center justify-center border border-purple-400 shadow-lg shadow-purple-900/40">
+          <svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m21 2-2 2m-6 6 2-2m-8 8-2 2"></path><circle cx="7.5" cy="16.5" r="4.5"></circle><polyline points="10 14 22 2"></polyline></svg>
+        </div>
 
-        function renderPublicScripts() {
-            const grid = document.getElementById('public-grid');
-            grid.innerHTML = '';
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-white">نظام استلام الأكواد الحصرية</h2>
+          <p class="text-xs sm:text-sm text-slate-400 mt-1">ضع الكود المخصص الذي حصلت عليه واضغط «استلام» ليظهر لك السكربت فوراً</p>
+        </div>
 
-            if (localScriptsCache.length === 0) {
-                grid.innerHTML = '<p style="color: var(--text-muted);">لا توجد هاكات حالياً.</p>';
-                return;
-            }
+        <div class="space-y-3">
+          <div class="relative">
+            <input type="text" id="redeemInput" placeholder="أدخل الكود هنا (مثال: VTX-VIP)" class="w-full bg-vtxCard border border-vtxBorder focus:border-vtxPrimary rounded-xl px-4 py-3.5 text-center text-base font-bold font-mono tracking-wider text-white uppercase placeholder-slate-500 outline-none transition-all">
+          </div>
+          <div id="redeemError" class="text-xs text-rose-400 hidden font-semibold"></div>
+          <button type="button" onclick="redeemCode()" class="w-full bg-vtxPrimary hover:bg-purple-600 text-white font-black py-3.5 rounded-xl shadow-lg shadow-purple-900/50 flex items-center justify-center gap-2 transition-all">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 12 20 22 4 22 4 12"></polyline><rect x="2" y="7" width="20" height="5"></rect><line x1="12" y1="22" x2="12" y2="7"></line><path d="M12 7H7.5a2.5 2.5 0 0 1 0-5C11 2 12 7 12 7z"></path><path d="M12 7h4.5a2.5 2.5 0 0 0 0-5C13 2 12 7 12 7z"></path></svg>
+            <span>استلام</span>
+          </button>
+        </div>
 
-            localScriptsCache.forEach((item) => {
-                const card = document.createElement('div');
-                card.className = 'script-card';
-                card.innerHTML = `
-                    <img src="${item.image || 'https://via.placeholder.com/300/16161e/ffffff?text=No+Image'}" alt="${item.name}" onerror="this.src='https://via.placeholder.com/300/16161e/ffffff?text=Error+Image'">
-                    <div class="script-card-body">
-                        <div class="script-title">${item.name}</div>
-                        <a href="${item.url}" target="_blank" class="btn-take">أخذ</a>
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
-        }
+        <div class="pt-2 flex items-center justify-center gap-2 text-xs text-slate-400">
+          <span>جرّب الكود الترحيبي:</span>
+          <button type="button" onclick="pasteCode('VTX-VIP')" class="bg-vtxCard border border-vtxBorder text-vtxPrimaryLight px-2.5 py-1 rounded-md font-mono font-bold hover:border-vtxPrimary">VTX-VIP</button>
+        </div>
+      </div>
 
-        async function saveScript() {
-            const name = document.getElementById('script-name').value.trim();
-            const image = document.getElementById('script-image').value.trim();
-            const url = document.getElementById('script-url').value.trim();
-            const docId = document.getElementById('edit-doc-id').value;
+      <!-- Claimed Result Card -->
+      <div id="claimedResultBox" class="max-w-xl mx-auto bg-emerald-950/40 border-2 border-vtxGreen rounded-2xl p-5 space-y-3 hidden glow-green">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2 text-vtxGreen font-bold text-sm">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg>
+            <span>تهانينا! تم استلام السكربت بنجاح</span>
+          </div>
+          <button type="button" onclick="closeClaimedBox()" class="text-slate-400 hover:text-white p-1">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+          </button>
+        </div>
+        <h4 id="claimedTitle" class="text-base font-black text-white"></h4>
+        <div class="bg-black/80 rounded-xl p-3 border border-emerald-900/50 font-mono text-xs text-emerald-400 break-all max-h-36 overflow-y-auto custom-scroll" id="claimedCode"></div>
+        <button type="button" onclick="copyClaimedResult()" class="w-full bg-vtxGreen hover:bg-vtxGreenHover text-white py-2.5 rounded-xl font-bold text-sm flex items-center justify-center gap-2 transition-all">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+          <span>نسخ السكربت مجدداً</span>
+        </button>
+      </div>
 
-            if (!name || !url) {
-                alert('يرجى كتابة اسم الهاك والرابط الخاص به!');
-                return;
-            }
+      <!-- Claimed History -->
+      <div class="max-w-2xl mx-auto space-y-3 pt-4">
+        <h3 class="text-sm font-bold text-slate-300 flex items-center gap-2">
+          <svg class="w-4 h-4 text-vtxPrimary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 14 14"></polyline></svg>
+          <span>سجل السكربتات المستلمة</span>
+        </h3>
+        <div id="historyList" class="space-y-2"></div>
+      </div>
+    </section>
 
-            try {
-                if (docId) {
-                    await db.collection("delta_scripts").doc(docId).update({ name, image, url });
-                } else {
-                    await db.collection("delta_scripts").add({ name, image, url, createdAt: firebase.firestore.FieldValue.serverTimestamp() });
-                }
-                resetForm();
-            } catch (err) {
-                alert("حدث خطأ أثناء الحفظ: " + err.message);
-            }
-        }
+    <!-- TAB 3: الإدارة (Admin Panel) -->
+    <section id="tab-admin" class="space-y-6 hidden">
+      <!-- Admin Login Prompt -->
+      <div id="adminLoginBox" class="max-w-md mx-auto bg-vtxSurface border border-vtxBorder rounded-2xl p-6 sm:p-8 text-center space-y-5">
+        <div class="w-14 h-14 rounded-2xl bg-purple-900/50 border border-purple-500 mx-auto flex items-center justify-center text-vtxPrimaryLight">
+          <svg class="w-7 h-7" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg>
+        </div>
+        <div>
+          <h2 class="text-xl font-black text-white">تسجيل دخول الإدارة</h2>
+          <p class="text-xs text-slate-400 mt-1">هذا القسم مخصص لإدارة VTX فقط، يرجى كتابة كلمة المرور للمتابعة</p>
+        </div>
+        <div class="space-y-3">
+          <div class="relative">
+            <input type="password" id="adminPassword" onkeydown="if(event.key==='Enter') loginAdmin()" placeholder="أدخل كلمة المرور..." class="w-full bg-vtxCard border border-vtxBorder focus:border-vtxPrimary rounded-xl px-4 py-3 text-center text-white placeholder-slate-500 outline-none">
+          </div>
+          <div id="adminError" class="text-xs text-rose-400 hidden font-semibold"></div>
+          <button type="button" onclick="loginAdmin()" class="w-full bg-vtxPrimary hover:bg-purple-600 text-white font-black py-3 rounded-xl shadow-lg shadow-purple-900/40 flex items-center justify-center gap-2">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 3h4a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-4"></path><polyline points="10 17 15 12 10 7"></polyline><line x1="15" y1="12" x2="3" y2="12"></line></svg>
+            <span>دخول الإدارة</span>
+          </button>
+        </div>
+      </div>
 
-        function editScript(id) {
-            const item = localScriptsCache.find(s => s.id === id);
-            if(item) {
-                document.getElementById('script-name').value = item.name;
-                document.getElementById('script-image').value = item.image;
-                document.getElementById('script-url').value = item.url;
-                document.getElementById('edit-doc-id').value = item.id;
-                document.getElementById('btn-save').innerText = "حفظ التعديلات";
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-        }
+      <!-- Admin Dashboard Content -->
+      <div id="adminDashboard" class="space-y-6 hidden">
+        <div class="bg-vtxSurface border border-vtxBorder rounded-2xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-purple-900/60 border border-purple-500 flex items-center justify-center text-purple-300">
+              <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>
+            </div>
+            <div>
+              <h3 class="font-bold text-white text-base">لوحة تحكم إدارة VTX</h3>
+              <p class="text-xs text-slate-400">إدارة السكربتات، توليد الأكواد، وتصدير قاعدة البيانات</p>
+            </div>
+          </div>
+          <button type="button" onclick="logoutAdmin()" class="bg-rose-950/40 border border-rose-800/80 hover:bg-rose-900/50 text-rose-300 text-xs font-bold px-4 py-2 rounded-xl flex items-center gap-1.5 transition-all">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path><polyline points="16 17 21 12 16 7"></polyline><line x1="21" y1="12" x2="9" y2="12"></line></svg>
+            <span>تسجيل الخروج</span>
+          </button>
+        </div>
 
-        async function deleteScript(id) {
-            if (confirm('هل أنت تأكد من حذف هذا الهاك؟')) {
-                try {
-                    await db.collection("delta_scripts").doc(id).delete();
-                } catch(err) {
-                    alert("حدث خطأ أثناء الحذف: " + err.message);
-                }
-            }
-        }
+        <!-- Admin Sub Navigation Tabs -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-1 custom-scroll" id="adminSubNav">
+          <button type="button" id="sub-create-script" onclick="setAdminSubTab('create-script')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-vtxPrimary text-white whitespace-nowrap">إضافة سكربت</button>
+          <button type="button" id="sub-manage-scripts" onclick="setAdminSubTab('manage-scripts')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-vtxSurface text-slate-400 border border-vtxBorder whitespace-nowrap">السكربتات الحالية</button>
+          <button type="button" id="sub-create-code" onclick="setAdminSubTab('create-code')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-vtxSurface text-slate-400 border border-vtxBorder whitespace-nowrap">توليد كود جديد</button>
+          <button type="button" id="sub-manage-codes" onclick="setAdminSubTab('manage-codes')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-vtxSurface text-slate-400 border border-vtxBorder whitespace-nowrap">الأكواد المنشأة</button>
+          <button type="button" id="sub-backup-data" onclick="setAdminSubTab('backup-data')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-vtxSurface text-slate-400 border border-vtxBorder whitespace-nowrap">النسخ الاحتياطي</button>
+          <button type="button" id="sub-change-password" onclick="setAdminSubTab('change-password')" class="px-3.5 py-1.5 rounded-lg text-xs font-bold transition-all bg-vtxSurface text-slate-400 border border-vtxBorder whitespace-nowrap">تغيير كلمة المرور</button>
+        </div>
 
-        function renderAdminTable() {
-            const tbody = document.getElementById('admin-table-body');
-            tbody.innerHTML = '';
-
-            localScriptsCache.forEach((item) => {
-                const tr = document.createElement('tr');
-                tr.innerHTML = `
-                    <td><img src="${item.image}" onerror="this.src='https://via.placeholder.com/50'"></td>
-                    <td>${item.name}</td>
-                    <td style="max-width:200px; word-break:break-all; font-size:0.8rem; color:var(--text-muted);">${item.url}</td>
-                    <td class="action-btns">
-                        <button class="btn-edit" onclick="editScript('${item.id}')">تعديل</button>
-                        <button class="btn-delete" onclick="deleteScript('${item.id}')">حذف</button>
-                    </td>
-                `;
-                tbody.appendChild(tr);
-            });
-        }
-
-        function resetForm() {
-            document.getElementById('script-name').value = '';
-            document.getElementById('script-image').value = '';
-            document.getElementById('script-url').value = '';
-            document.getElementById('edit-doc-id').value = '';
-            document.getElementById('btn-save').innerText = "إدراج";
-        }
-    </script>
-</body>
-    </html>
-    
+        <!-- Sub Tab 1: Create Script -->
+        <div id="pane-create-script" class="bg-vtxSurface border border-vtxBorder rounded-2xl p-5 sm:p-6 space-y-4">
+          <h4 class="text-sm font-bold text-white flex items-center gap-2">
+            <svg class="w-4 h-4 text-vtxPrimary" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+            <span>إضافة سكربت جديد للمنصة</span>
+          </h4>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-400 mb-1">اسم السكربت *</label>
+              <input type="text" id="addScriptTitle" placeholder="مثال: Blox Fruits VTX Pro" class="w-full bg-vtxCard border border-vtxBorder rounded-xl p-2.5 text-xs text-white">
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-400 mb-1">الفئة / اللعبة</label>
+              <input type="text" id="addScriptCategory" placeholder="مثال: Blox Fruits أو عام" class="w-full bg-vtxCard border border-vtxBorder rounded-xl p-2.5 text-xs text-white">
+            </div>
+          </div>
+          <div>
+            <label class="b
